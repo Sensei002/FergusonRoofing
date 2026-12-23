@@ -132,8 +132,12 @@ export function AdminDashboard({ initialEntries, initialLeads, databaseConfigure
     setMessage("");
     try {
       await removeCmsEntry(draft.type, draft.slug);
-      setEntries((current) => current.filter((item) => !(item.type === draft.type && item.slug === draft.slug)));
-      setDraft(fromEntry(entries.find((item) => item.type === draft.type && item.slug === draft.slug && !item.id), draft.type));
+      const fallback = initialEntries.find((item) => item.type === draft.type && item.slug === draft.slug && !item.id);
+      setEntries((current) => {
+        const remaining = current.filter((item) => !(item.type === draft.type && item.slug === draft.slug));
+        return fallback ? [...remaining, fallback] : remaining;
+      });
+      setDraft(fromEntry(fallback, draft.type));
       setMessage("Saved override removed. The built-in starter content may appear again.");
       router.refresh();
     } catch (issue) {
