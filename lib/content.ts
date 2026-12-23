@@ -95,14 +95,14 @@ export const defaultEntries: CmsEntry[] = [
   {
     id: null, type: "testimonials", slug: "jh-westmoreland", title: "JH — Westmoreland",
     summary: "Westmoreland, New Hampshire",
-    body: "A testimonial on the existing Ferguson Roofing website describes a standing-seam roofing installation.",
+    body: "The crew was very considerate and did a fine job.",
     imageUrl: null, data: { attribution: "JH", location: "Westmoreland, NH", quoteNeedsReview: true },
     published: true, sortOrder: 1
   },
   {
     id: null, type: "testimonials", slug: "sharon-peterborough", title: "Sharon — Peterborough",
     summary: "Peterborough, New Hampshire",
-    body: "A testimonial on the existing Ferguson Roofing website praises the crew’s workmanship and careful cleanup.",
+    body: "Your conscientious daily clean-up ... set you above ordinary good workmen.",
     imageUrl: null, data: { attribution: "Sharon", location: "Peterborough, NH", quoteNeedsReview: true },
     published: true, sortOrder: 2
   },
