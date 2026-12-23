@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { SiteChrome } from "@/components/site-chrome";
 import { SiteFooter } from "@/components/site-footer";
 import { getEntry } from "@/lib/content";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
