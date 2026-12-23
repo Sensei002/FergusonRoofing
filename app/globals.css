@@ -432,3 +432,43 @@ main { overflow: clip; }
 .settings-fields { border: 1px solid #e4dfd5; padding: 16px; margin: 3px 0 18px; }
 .settings-fields legend { color: #8f6042; font-size: 10px; font-weight: 700; padding: 0 6px; }
 .settings-fields .admin-inline { margin-top: 10px; }
+
+.header-inner { position: relative; z-index: 2; }
+.mobile-nav { z-index: 1; }
+.mobile-contact-bar { display: none; }
+
+@media (max-width: 560px) {
+  .mobile-contact-bar {
+    position: fixed;
+    z-index: 46;
+    left: 14px;
+    right: 14px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: .72fr 1.28fr;
+    gap: 1px;
+    padding: 4px;
+    background: rgba(17, 28, 24, .96);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 10px 35px rgba(0,0,0,.23);
+    backdrop-filter: blur(15px);
+  }
+  .mobile-contact-bar a {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 10px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: .015em;
+  }
+  .mobile-contact-bar a:first-child { color: #f1d8c3; border-right: 1px solid rgba(255,255,255,.14); }
+  .mobile-contact-bar a:last-child { background: var(--copper); }
+  .mobile-contact-bar a span { font-size: 16px; font-weight: 400; }
+  .site-footer { padding-bottom: 115px; }
+  .motion-control { bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
