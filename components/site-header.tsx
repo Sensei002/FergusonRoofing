@@ -10,6 +10,9 @@ const links = [
   { href: "/services/residential-roofing", label: "Residential" },
   { href: "/services/commercial-roofing", label: "Commercial" },
   { href: "/materials/standing-seam-metal", label: "Roofing systems" },
+  { href: "/projects", label: "Projects" },
+  { href: "/testimonials", label: "Reviews" },
+  { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" }
 ];
 
