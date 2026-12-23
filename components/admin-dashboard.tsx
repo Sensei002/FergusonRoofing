@@ -138,8 +138,9 @@ export function AdminDashboard({ initialEntries, initialLeads, databaseConfigure
         return fallback ? [...remaining, fallback] : remaining;
       });
       setDraft(fromEntry(fallback, draft.type));
-      setMessage("Saved override removed. The built-in starter content may appear again.");
+      setMessage("Saved override removed. Reloading the current starter content.");
       router.refresh();
+      window.location.reload();
     } catch (issue) {
       setMessage(issue instanceof Error ? issue.message : "Could not remove this item.");
     } finally {
