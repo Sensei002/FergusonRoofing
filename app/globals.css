@@ -671,7 +671,7 @@ main { overflow: clip; }
 /* Desktop: the services become a pinned horizontal story rail. */
 @media (min-width: 861px) {
   .services-section[data-horizontal-section] {
-    overflow: visible;
+    overflow: clip;
   }
   .service-grid[data-horizontal-track] {
     display: flex;
