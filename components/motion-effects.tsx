@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, MorphSVGPlugin } from "gsap/all";
-import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(ScrollTrigger, MorphSVGPlugin, SplitText);
+gsap.registerPlugin(ScrollTrigger, MorphSVGPlugin);
 
 export function MotionEffects() {
   const root = useRef<HTMLDivElement>(null);
@@ -14,36 +13,31 @@ export function MotionEffects() {
   useEffect(() => {
     if (!root.current) return;
 
-    const splits: Array<{ revert: () => void }> = [];
     const context = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-text-reveal]").forEach((element) => {
+      // Animate React-rendered word spans instead of rewriting heading DOM.
+      // This keeps Next.js App Router reconciliation safe during client navigation.
+      gsap.utils.toArray<HTMLElement>("[data-word-reveal]").forEach((element) => {
+        const words = element.querySelectorAll<HTMLElement>(".word-reveal");
+        if (!words.length) return;
         const isHero = Boolean(element.closest(".hero"));
-        const split = SplitText.create(element, {
-          type: "words",
-          mask: "words",
-          autoSplit: true,
-          onSplit(self) {
-            return gsap.from(self.words, {
-              yPercent: 118,
-              rotateX: -28,
-              transformOrigin: "50% 100%",
-              autoAlpha: 0,
-              duration: isHero ? 1.12 : 0.92,
-              stagger: { each: isHero ? 0.045 : 0.035, from: "start" },
-              ease: "power4.out",
-              scrollTrigger: {
-                trigger: element,
-                start: isHero ? "top 92%" : "top 86%",
-                once: true
-              }
-            });
+        gsap.from(words, {
+          yPercent: 118,
+          rotateX: -28,
+          transformOrigin: "50% 100%",
+          autoAlpha: 0,
+          duration: isHero ? 1.12 : 0.92,
+          stagger: { each: isHero ? 0.045 : 0.035, from: "start" },
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: element,
+            start: isHero ? "top 92%" : "top 86%",
+            once: true
           }
         });
-        splits.push(split);
       });
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
-        if (element.hasAttribute("data-text-reveal")) return;
+        if (element.hasAttribute("data-word-reveal")) return;
         gsap.fromTo(element, { autoAlpha: 0, y: 34 }, {
           autoAlpha: 1,
           y: 0,
@@ -139,7 +133,7 @@ export function MotionEffects() {
           scrollTrigger: { trigger: lineMorph, start: "top 90%", once: true }
         });
       }
-    }, document.body);
+    }, root);
 
     const media = gsap.matchMedia();
     media.add("(min-width: 861px)", () => {
@@ -188,7 +182,6 @@ export function MotionEffects() {
       window.removeEventListener("fr-motion-toggle", motionHandler);
       window.removeEventListener("load", refresh);
       media.revert();
-      splits.forEach((split) => split.revert());
       context.revert();
     };
   }, [pathname]);
