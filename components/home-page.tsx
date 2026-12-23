@@ -7,12 +7,13 @@ type Props = {
   materials: CmsEntry[];
   testimonials: CmsEntry[];
   faqs: CmsEntry[];
+  projects: CmsEntry[];
   settings?: CmsEntry;
 };
 
 const fallbackHero = "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=90";
 
-export function HomePage({ services, materials, testimonials, faqs, settings }: Props) {
+export function HomePage({ services, materials, testimonials, faqs, projects, settings }: Props) {
   const config = settings?.data ?? {};
   const phone = String(config.phone ?? "(603) 399-4470");
   const email = String(config.email ?? "TJ@FergusonRoof.com");
@@ -121,6 +122,8 @@ export function HomePage({ services, materials, testimonials, faqs, settings }: 
           </div>
         </div>
       </section>
+
+      {projects.length > 0 && <section className="projects-section section-pad"><div className="wrap"><div className="section-heading split-heading"><div><p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />SELECTED WORK</p><h2 data-reveal>Roofing, made<br /><em>to belong.</em></h2></div><div className="section-aside" data-reveal><p>A selection of projects shared by the Ferguson Roofing team. Project descriptions and photography should be approved before publication.</p><span>PROJECT GALLERY</span></div></div><div className="project-grid">{projects.map((project) => <article className="project-card" key={project.slug} data-reveal><div className="project-image">{project.imageUrl && <Image src={project.imageUrl} alt={project.title} fill sizes="(max-width: 800px) 100vw, 50vw" />}</div><div><span>{String(project.data.category ?? "ROOFING PROJECT")}</span><h3>{project.title}</h3><p>{project.summary}</p></div></article>)}</div></div></section>}
 
       <section className="heritage-band">
         <div className="wrap heritage-inner">
