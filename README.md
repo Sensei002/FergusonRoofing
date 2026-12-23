@@ -62,7 +62,7 @@ Estimate requests are stored in PostgreSQL. To also email the team, configure:
 
 - RESEND_API_KEY
 - RESEND_FROM_EMAIL (must be a sender/domain verified in Resend)
-- LEAD_NOTIFICATION_EMAIL (defaults to TJ@FergusonRoof.com)
+- LEAD_NOTIFICATION_EMAIL (optional override; otherwise the CMS lead-notification email / public contact email is used, initially TJ@FergusonRoof.com)
 
 If Resend is not configured or a notification fails, a saved enquiry remains available in the admin inbox. The public form only reports success after the database confirms that the enquiry was saved.
 

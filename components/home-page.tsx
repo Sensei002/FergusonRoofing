@@ -24,12 +24,15 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
   const introEyebrow = String(config.introEyebrow ?? "A ROOFING TRADITION");
   const [introFirst, introSecond] = String(config.introTitle ?? "More than a roof.|A commitment to doing it right.").split("|");
   const introBody = String(config.introBody ?? "Ferguson Roofing began in 1969 with Ted Ferguson and a belief that good work should speak for itself.");
+  const introImageUrl = String(config.introImageUrl ?? "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85");
   const craftsmanshipEyebrow = String(config.craftsmanshipEyebrow ?? "THE FERGUSON APPROACH");
   const craftParts = String(config.craftsmanshipTitle ?? "Some things are|worth doing|the old-school way.").split("|");
   const craftsmanshipBody = String(config.craftsmanshipBody ?? "Tools and products change. Careful workmanship never goes out of style.");
+  const craftsmanshipImageUrl = String(config.craftsmanshipImageUrl ?? "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1800&q=85");
   const ctaEyebrow = String(config.ctaEyebrow ?? "LET’S TALK ABOUT YOUR ROOF");
   const ctaParts = String(config.ctaTitle ?? "Start with a|conversation.").split("|");
   const ctaBody = String(config.ctaBody ?? "Tell us a little about your project. We’ll help you take the next step.");
+  const ctaImageUrl = String(config.ctaImageUrl ?? "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=85");
   const serviceArea = String(config.serviceArea ?? "Cheshire County and surrounding communities");
   const structuredData = {
     "@context": "https://schema.org",
@@ -80,7 +83,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
       <section className="intro-section section-pad" id="intro">
         <div className="wrap intro-grid">
           <div className="intro-image-wrap" data-image-reveal>
-            <Image src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="New England home framed by mature trees" fill sizes="(max-width: 800px) 100vw, 48vw" />
+            <Image src={introImageUrl} alt="New England home framed by mature trees" fill sizes="(max-width: 800px) 100vw, 48vw" />
             <div className="image-stamp"><span>FAMILY OWNED</span><strong>Since<br />1969</strong></div>
           </div>
           <div className="intro-copy">
@@ -115,7 +118,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
 
       <section className="craft-section">
         <div className="craft-image">
-          <Image src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1800&q=85" alt="Detailed roofing craftsmanship" fill sizes="(max-width: 800px) 100vw, 55vw" />
+          <Image src={craftsmanshipImageUrl} alt="Detailed roofing craftsmanship" fill sizes="(max-width: 800px) 100vw, 55vw" />
         </div>
         <div className="craft-panel">
           <p className="eyebrow eyebrow-light" data-reveal><span className="eyebrow-line" />{craftsmanshipEyebrow}</p>
@@ -181,7 +184,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
       </section>
 
       <section className="final-cta">
-        <div className="cta-image"><Image src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=85" alt="Beautiful New England residential roof and architecture" fill sizes="100vw" /></div>
+        <div className="cta-image"><Image src={ctaImageUrl} alt="Beautiful New England residential roof and architecture" fill sizes="100vw" /></div>
         <div className="cta-overlay" />
         <div className="wrap cta-content"><p className="eyebrow eyebrow-light" data-reveal><span className="eyebrow-line" />{ctaEyebrow}</p><h2 data-reveal>{ctaParts[0]}<br /><em>{ctaParts[1] ?? ""}</em></h2><p data-reveal>{ctaBody}</p><div className="hero-actions" data-reveal><Link href="/contact#estimate" className="button button-copper">Request a free estimate <span>↗</span></Link><a href={"tel:" + phone.replace(/[^+0-9]/g, "")} className="text-link light-link">Call {phone} <span>→</span></a></div><span className="cta-area">{serviceArea}</span><a className="cta-email" href={"mailto:" + email}>{email}</a></div>
       </section>

@@ -211,6 +211,7 @@ export function AdminDashboard({ initialEntries, initialLeads, databaseConfigure
                     <label>Primary phone<input value={String(extraFields.phone ?? "")} onChange={(event) => setExtraField("phone", event.target.value)} /></label>
                     <label>Additional phone<input value={String(extraFields.additionalPhone ?? "")} onChange={(event) => setExtraField("additionalPhone", event.target.value)} /></label>
                     <label>Public email<input type="email" value={String(extraFields.email ?? "")} onChange={(event) => setExtraField("email", event.target.value)} /></label>
+                    <label>Lead notification email<input type="email" value={String(extraFields.leadNotificationEmail ?? extraFields.email ?? "")} onChange={(event) => setExtraField("leadNotificationEmail", event.target.value)} /></label>
                     <label>Mailing address<input value={String(extraFields.address ?? "")} onChange={(event) => setExtraField("address", event.target.value)} /></label>
                     <label>Service area<input value={String(extraFields.serviceArea ?? "")} onChange={(event) => setExtraField("serviceArea", event.target.value)} /></label>
                     <label>Hero eyebrow<input value={String(extraFields.eyebrow ?? "")} onChange={(event) => setExtraField("eyebrow", event.target.value)} /></label>
@@ -223,16 +224,19 @@ export function AdminDashboard({ initialEntries, initialLeads, databaseConfigure
                   <label>Eyebrow<input value={String(extraFields.introEyebrow ?? "")} onChange={(event) => setExtraField("introEyebrow", event.target.value)} /></label>
                   <label>Headline (use | to split the highlighted second line)<input value={String(extraFields.introTitle ?? "")} onChange={(event) => setExtraField("introTitle", event.target.value)} /></label>
                   <label>Story text<textarea rows={4} value={String(extraFields.introBody ?? "")} onChange={(event) => setExtraField("introBody", event.target.value)} /></label>
+                  <label>Story photograph URL<input type="url" value={String(extraFields.introImageUrl ?? "")} onChange={(event) => setExtraField("introImageUrl", event.target.value)} placeholder="https://images.unsplash.com/…" /></label>
                   <hr />
                   <h3>Craftsmanship section</h3>
                   <label>Eyebrow<input value={String(extraFields.craftsmanshipEyebrow ?? "")} onChange={(event) => setExtraField("craftsmanshipEyebrow", event.target.value)} /></label>
                   <label>Headline (use | to separate the three lines)<input value={String(extraFields.craftsmanshipTitle ?? "")} onChange={(event) => setExtraField("craftsmanshipTitle", event.target.value)} /></label>
                   <label>Section text<textarea rows={4} value={String(extraFields.craftsmanshipBody ?? "")} onChange={(event) => setExtraField("craftsmanshipBody", event.target.value)} /></label>
+                  <label>Craftsmanship photograph URL<input type="url" value={String(extraFields.craftsmanshipImageUrl ?? "")} onChange={(event) => setExtraField("craftsmanshipImageUrl", event.target.value)} placeholder="https://images.unsplash.com/…" /></label>
                   <hr />
                   <h3>Closing estimate section</h3>
                   <label>Eyebrow<input value={String(extraFields.ctaEyebrow ?? "")} onChange={(event) => setExtraField("ctaEyebrow", event.target.value)} /></label>
                   <label>Headline (use | to separate the two lines)<input value={String(extraFields.ctaTitle ?? "")} onChange={(event) => setExtraField("ctaTitle", event.target.value)} /></label>
                   <label>Supporting text<textarea rows={3} value={String(extraFields.ctaBody ?? "")} onChange={(event) => setExtraField("ctaBody", event.target.value)} /></label>
+                  <label>Closing section photograph URL<input type="url" value={String(extraFields.ctaImageUrl ?? "")} onChange={(event) => setExtraField("ctaImageUrl", event.target.value)} placeholder="https://images.unsplash.com/…" /></label>
                 </fieldset>}
                 <label>Additional fields (JSON)<textarea rows={6} spellCheck={false} value={draft.dataJson} onChange={(event) => setDraft({ ...draft, dataJson: event.target.value })} /></label>
                 <label className="admin-check"><input type="checkbox" checked={draft.published} onChange={(event) => setDraft({ ...draft, published: event.target.checked })} /> Published on the public website</label>

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { leads } from "@/db/schema";
 import { getDatabase } from "@/lib/db";
+import { getEntry } from "@/lib/content";
 
 const schema = z.object({
   name: z.string().trim().min(2).max(180),
@@ -41,12 +42,15 @@ export async function POST(request: NextRequest) {
     const from = process.env.RESEND_FROM_EMAIL;
     if (apiKey && from) {
       try {
+        const businessSettings = await getEntry("site_settings", "business");
+        const settingsEmail = String(businessSettings?.data.leadNotificationEmail ?? businessSettings?.data.email ?? "TJ@FergusonRoof.com");
+        const notificationRecipient = process.env.LEAD_NOTIFICATION_EMAIL || settingsEmail;
         const notification = await fetch("https://api.resend.com/emails", {
           method: "POST",
           headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
           body: JSON.stringify({
             from,
-            to: [process.env.LEAD_NOTIFICATION_EMAIL || "TJ@FergusonRoof.com"],
+            to: [notificationRecipient],
             reply_to: input.email,
             subject: "New roofing enquiry — " + input.service,
             text: [
