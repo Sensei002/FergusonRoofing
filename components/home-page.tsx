@@ -21,9 +21,21 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
   const title = String(config.heroTitle ?? "Roofing built on craftsmanship. Trusted through generations.");
   const description = String(config.heroDescription ?? "Thoughtful roofing solutions for New Hampshire homes and businesses, shaped by decades of experience.");
   const serviceArea = String(config.serviceArea ?? "Cheshire County and surrounding communities");
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "RoofingContractor",
+    name: "Ferguson Roofing",
+    url: "https://fergusonroof.com/",
+    foundingDate: "1969",
+    telephone: phone,
+    email,
+    description: "Family-owned roofing craftsmanship for residential and commercial properties in New Hampshire.",
+    areaServed: serviceArea
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <section className="hero">
         <div className="hero-image" data-parallax>
           <Image src={fallbackHero} alt="Classic New England home with a carefully detailed roof" fill priority sizes="100vw" />
