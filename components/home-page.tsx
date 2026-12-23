@@ -149,7 +149,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
 
       <section className="heritage-band">
         <div className="wrap heritage-inner">
-          <div className="heritage-big" data-reveal>56<span>+</span></div>
+          <div className="heritage-big" data-reveal>1969</div>
           <div className="heritage-copy" data-reveal><p className="eyebrow eyebrow-light">A LEGACY BUILT ONE ROOF AT A TIME</p><h2>Rooted in New Hampshire.<br /><em>Family-owned since 1969.</em></h2><p>Experience matters. So does the way the work is done. Ferguson Roofing brings both to the conversation.</p></div>
           <svg className="heritage-morph" viewBox="0 0 100 70" aria-hidden="true"><path data-roof-morph d="M4 48 L50 8 L96 48 L88 48 L50 16 L12 48 Z" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M4 48 L50 8 L96 48 L88 48 L50 16 L12 48 Z" fill="none" stroke="none" /></svg>
         </div>
