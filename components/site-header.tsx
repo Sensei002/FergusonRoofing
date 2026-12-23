@@ -13,7 +13,7 @@ const links = [
   { href: "/contact", label: "Contact" }
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ phone = "(603) 399-4470" }: { phone?: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -53,7 +53,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="header-actions">
-          <a className="header-phone" href="tel:+16033994470"><span>Call our team</span><strong>(603) 399-4470</strong></a>
+          <a className="header-phone" href={"tel:" + phone.replace(/[^+0-9]/g, "")}><span>Call our team</span><strong>{phone}</strong></a>
           <Link href="/contact#estimate" className="button button-copper header-cta">Request an estimate <span>↗</span></Link>
         </div>
         <button className={"menu-toggle" + (open ? " is-open" : "")} aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -70,7 +70,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <a className="button button-copper mobile-estimate" href="/contact#estimate" onClick={() => setOpen(false)}>Request a free estimate</a>
-          <a className="mobile-call" href="tel:+16033994470">(603) 399-4470</a>
+          <a className="mobile-call" href={"tel:" + phone.replace(/[^+0-9]/g, "")}>{phone}</a>
         </div>
       </div>
     </header>
