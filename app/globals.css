@@ -414,3 +414,15 @@ main { overflow: clip; }
   .trust-grid strong { font-size: 14px; }
   .brand-copy strong { font-size: 14px; }
 }
+
+.projects-section { background: #f0ede5; }
+.project-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 26px; }
+.project-card { background: #e8e4da; }
+.project-image { height: 300px; position: relative; overflow: hidden; background: #d8d5cb; }
+.project-image img { object-fit: cover; transition: transform .8s ease; }
+.project-card:hover .project-image img { transform: scale(1.04); }
+.project-card > div:last-child { padding: 22px 25px 27px; }
+.project-card span { color: #9a7155; font-size: 8px; letter-spacing: .18em; }
+.project-card h3 { margin: 9px 0; font: 27px var(--serif); font-weight: 400; }
+.project-card p { margin: 0; color: #747c73; font-size: 11px; line-height: 1.7; }
+@media (max-width: 560px) { .project-grid { grid-template-columns: 1fr; } .project-image { height: 230px; } }
