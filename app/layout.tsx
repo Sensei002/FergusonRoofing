@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { SiteChrome } from "@/components/site-chrome";
 import { SiteFooter } from "@/components/site-footer";
+import { getEntry } from "@/lib/content";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -28,10 +29,15 @@ export const viewport: Viewport = {
   themeColor: "#182722"
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const settings = await getEntry("site_settings", "business");
+  const data = settings?.data ?? {};
+  const phone = String(data.phone ?? "(603) 399-4470");
+  const email = String(data.email ?? "TJ@FergusonRoof.com");
+  const address = String(data.address ?? "PO Box 81, Westmoreland, NH 03467");
   return (
     <html lang="en">
-      <body><SiteChrome footer={<SiteFooter />}>{children}</SiteChrome></body>
+      <body><SiteChrome phone={phone} footer={<SiteFooter phone={phone} email={email} address={address} />}>{children}</SiteChrome></body>
     </html>
   );
 }
