@@ -14,8 +14,9 @@ export function SiteChrome({ children, footer, phone }: { children: ReactNode; f
     <>
       <SmoothScroll />
       <MotionEffects />
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <SiteHeader phone={phone} />
-      <main>{children}</main>
+      <main id="main-content">{children}</main>
       {footer}
       <MotionControl />
     </>
