@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export function SiteFooter() {
+export function SiteFooter({ phone = "(603) 399-4470", email = "TJ@FergusonRoof.com", address = "PO Box 81, Westmoreland, NH 03467" }: { phone?: string; email?: string; address?: string }) {
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -14,7 +14,7 @@ export function SiteFooter() {
           </div>
           <div className="footer-column"><span className="footer-label">Explore</span><Link href="/about">Our story</Link><Link href="/services/residential-roofing">Residential roofing</Link><Link href="/services/commercial-roofing">Commercial roofing</Link><Link href="/contact">Contact</Link></div>
           <div className="footer-column"><span className="footer-label">Roofing systems</span><Link href="/materials/standing-seam-metal">Standing seam metal</Link><Link href="/materials/natural-slate">Natural slate</Link><Link href="/materials/asphalt-shingles">Asphalt shingles</Link><Link href="/materials/wood-shake">Wood shake</Link></div>
-          <div className="footer-column footer-contact"><span className="footer-label">Start a conversation</span><a href="tel:+16033994470">(603) 399-4470</a><a href="mailto:TJ@FergusonRoof.com">TJ@FergusonRoof.com</a><p>PO Box 81<br />Westmoreland, NH 03467</p><Link className="footer-arrow-link" href="/contact#estimate">Request a free estimate <span>↗</span></Link></div>
+          <div className="footer-column footer-contact"><span className="footer-label">Start a conversation</span><a href={"tel:" + phone.replace(/[^+0-9]/g, "")}>{phone}</a><a href={"mailto:" + email}>{email}</a><p>{address}</p><Link className="footer-arrow-link" href="/contact#estimate">Request a free estimate <span>↗</span></Link></div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Ferguson Roofing. All rights reserved.</span><span>New Hampshire · Family owned since 1969</span><Link href="/admin/login">Admin</Link></div>
       </div>
