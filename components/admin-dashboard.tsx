@@ -56,6 +56,27 @@ export function AdminDashboard({ initialEntries, initialLeads, databaseConfigure
   const [busy, setBusy] = useState(false);
 
   const visibleEntries = useMemo(() => entries.filter((item) => item.type === tab), [entries, tab]);
+  const extraFields = useMemo(() => {
+    try {
+      const value: unknown = JSON.parse(draft.dataJson || "{}");
+      return typeof value === "object" && value !== null && !Array.isArray(value) ? value as Record<string, unknown> : {};
+    } catch {
+      return {};
+    }
+  }, [draft.dataJson]);
+
+  function setExtraField(key: string, value: string) {
+    setDraft((current) => {
+      let data: Record<string, unknown> = {};
+      try {
+        const parsed: unknown = JSON.parse(current.dataJson || "{}");
+        if (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)) data = parsed as Record<string, unknown>;
+      } catch {
+        data = {};
+      }
+      return { ...current, dataJson: JSON.stringify({ ...data, [key]: value }, null, 2) };
+    });
+  }
 
   function selectTab(next: EntryType | "leads") {
     setTab(next);
@@ -179,6 +200,19 @@ export function AdminDashboard({ initialEntries, initialLeads, databaseConfigure
                 <label>Short description / excerpt<textarea rows={3} value={draft.summary} onChange={(event) => setDraft({ ...draft, summary: event.target.value })} /></label>
                 <label>Main content / answer<textarea rows={7} value={draft.body} onChange={(event) => setDraft({ ...draft, body: event.target.value })} /></label>
                 <label>Image URL<input type="url" value={draft.imageUrl} onChange={(event) => setDraft({ ...draft, imageUrl: event.target.value })} placeholder="https://…" /></label>
+                {draft.type === "site_settings" && <fieldset className="settings-fields">
+                  <legend>Business details and homepage hero</legend>
+                  <div className="admin-inline">
+                    <label>Primary phone<input value={String(extraFields.phone ?? "")} onChange={(event) => setExtraField("phone", event.target.value)} /></label>
+                    <label>Additional phone<input value={String(extraFields.additionalPhone ?? "")} onChange={(event) => setExtraField("additionalPhone", event.target.value)} /></label>
+                    <label>Public email<input type="email" value={String(extraFields.email ?? "")} onChange={(event) => setExtraField("email", event.target.value)} /></label>
+                    <label>Mailing address<input value={String(extraFields.address ?? "")} onChange={(event) => setExtraField("address", event.target.value)} /></label>
+                    <label>Service area<input value={String(extraFields.serviceArea ?? "")} onChange={(event) => setExtraField("serviceArea", event.target.value)} /></label>
+                    <label>Hero eyebrow<input value={String(extraFields.eyebrow ?? "")} onChange={(event) => setExtraField("eyebrow", event.target.value)} /></label>
+                  </div>
+                  <label>Homepage headline<input value={String(extraFields.heroTitle ?? "")} onChange={(event) => setExtraField("heroTitle", event.target.value)} /></label>
+                  <label>Homepage supporting text<textarea rows={3} value={String(extraFields.heroDescription ?? "")} onChange={(event) => setExtraField("heroDescription", event.target.value)} /></label>
+                </fieldset>}
                 <label>Additional fields (JSON)<textarea rows={6} spellCheck={false} value={draft.dataJson} onChange={(event) => setDraft({ ...draft, dataJson: event.target.value })} /></label>
                 <label className="admin-check"><input type="checkbox" checked={draft.published} onChange={(event) => setDraft({ ...draft, published: event.target.checked })} /> Published on the public website</label>
                 <div className="admin-actions">
