@@ -12,7 +12,7 @@ export function SiteFooter({ phone = "(603) 399-4470", email = "TJ@FergusonRoof.
             </Link>
             <p>Family-owned roofing craftsmanship for New Hampshire homes and businesses since 1969.</p>
           </div>
-          <div className="footer-column"><span className="footer-label">Explore</span><Link href="/about">Our story</Link><Link href="/services/residential-roofing">Residential roofing</Link><Link href="/services/commercial-roofing">Commercial roofing</Link><Link href="/contact">Contact</Link></div>
+          <div className="footer-column"><span className="footer-label">Explore</span><Link href="/about">Our story</Link><Link href="/services/residential-roofing">Residential roofing</Link><Link href="/services/commercial-roofing">Commercial roofing</Link><Link href="/projects">Selected projects</Link><Link href="/testimonials">Customer testimonials</Link><Link href="/faq">Roofing FAQs</Link><Link href="/contact">Contact</Link></div>
           <div className="footer-column"><span className="footer-label">Roofing systems</span><Link href="/materials/standing-seam-metal">Standing seam metal</Link><Link href="/materials/natural-slate">Natural slate</Link><Link href="/materials/asphalt-shingles">Asphalt shingles</Link><Link href="/materials/wood-shake">Wood shake</Link></div>
           <div className="footer-column footer-contact"><span className="footer-label">Start a conversation</span><a href={"tel:" + phone.replace(/[^+0-9]/g, "")}>{phone}</a><a href={"mailto:" + email}>{email}</a><p>{address}</p><Link className="footer-arrow-link" href="/contact#estimate">Request a free estimate <span>↗</span></Link></div>
         </div>
