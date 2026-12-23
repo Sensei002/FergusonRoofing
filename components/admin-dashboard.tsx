@@ -172,7 +172,7 @@ export function AdminDashboard({ initialEntries, initialLeads, databaseConfigure
               <form onSubmit={save}>
                 <label>Content type<select value={draft.type} onChange={(event) => setDraft({ ...draft, type: event.target.value as EntryType })}>{tabs.filter((item) => item.type !== "leads").map((item) => <option key={item.type} value={item.type}>{item.label}</option>)}</select></label>
                 <div className="admin-inline">
-                  <label>URL slug<input value={draft.slug} onChange={(event) => setDraft({ ...draft, slug: event.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-") })} placeholder="example-page" required /></label>
+                  <label>URL slug<input disabled={draft.hasOverride} value={draft.slug} onChange={(event) => setDraft({ ...draft, slug: event.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-") })} placeholder="example-page" required /></label>
                   <label>Display order<input type="number" min={0} max={9999} value={draft.sortOrder} onChange={(event) => setDraft({ ...draft, sortOrder: Number(event.target.value) })} /></label>
                 </div>
                 <label>Title / heading<input value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} maxLength={240} required /></label>
