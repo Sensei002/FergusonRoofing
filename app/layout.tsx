@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { MotionEffects, MotionControl } from "@/components/motion-effects";
-import { SiteHeader } from "@/components/site-header";
+import { SiteChrome } from "@/components/site-chrome";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
@@ -33,14 +31,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>
-        <SmoothScroll />
-        <MotionEffects />
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
-        <MotionControl />
-      </body>
+      <body><SiteChrome footer={<SiteFooter />}>{children}</SiteChrome></body>
     </html>
   );
 }

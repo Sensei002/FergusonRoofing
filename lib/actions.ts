@@ -1,6 +1,6 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { cmsEntries, leads } from "@/db/schema";
@@ -62,9 +62,7 @@ export async function removeCmsEntry(type: string, slug: string) {
   if (!(await isAdminAuthenticated())) throw new Error("Unauthorized");
   const database = getDatabase();
   if (!database) throw new Error("CMS database is not configured.");
-  await database.delete(cmsEntries).where(eq(cmsEntries.type, type));
-  const rows = await database.select({ id: cmsEntries.id }).from(cmsEntries).where(eq(cmsEntries.slug, slug));
-  if (rows.length) await database.delete(cmsEntries).where(eq(cmsEntries.id, rows[0].id));
+  await database.delete(cmsEntries).where(and(eq(cmsEntries.type, type), eq(cmsEntries.slug, slug)));
   revalidatePath("/", "layout");
   revalidatePath("/admin");
   return { success: true };
