@@ -204,7 +204,7 @@ export function AdminDashboard({ initialEntries, initialLeads, databaseConfigure
                 <label>Title / heading<input value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} maxLength={240} required /></label>
                 <label>Short description / excerpt<textarea rows={3} value={draft.summary} onChange={(event) => setDraft({ ...draft, summary: event.target.value })} /></label>
                 <label>Main content / answer<textarea rows={7} value={draft.body} onChange={(event) => setDraft({ ...draft, body: event.target.value })} /></label>
-                <label>Image URL<input type="url" value={draft.imageUrl} onChange={(event) => setDraft({ ...draft, imageUrl: event.target.value })} placeholder="https://…" /></label>
+                <label>Image URL<input type="url" value={draft.imageUrl} onChange={(event) => setDraft({ ...draft, imageUrl: event.target.value })} placeholder="https://images.unsplash.com/…" /></label>
                 {draft.type === "site_settings" && <fieldset className="settings-fields">
                   <legend>Business details and homepage hero</legend>
                   <div className="admin-inline">

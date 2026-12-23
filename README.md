@@ -54,7 +54,7 @@ The admin area manages:
 - Business details and homepage hero copy
 - Incoming estimate enquiries, follow-up status, and private notes
 
-The image field accepts a public HTTPS image URL. Use imagery Ferguson Roofing owns or has permission to publish. Do not present generic stock imagery as a completed Ferguson Roofing project.
+The image fields accept HTTPS images from images.unsplash.com and images.pexels.com by default. To use another approved image host, add it to next.config.ts and the CMS allowlist in lib/actions.ts. Use imagery Ferguson Roofing owns or has permission to publish. Do not present generic stock imagery as a completed Ferguson Roofing project.
 
 ## Lead notifications
 

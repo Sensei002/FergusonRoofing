@@ -7,13 +7,22 @@ import { cmsEntries, leads } from "@/db/schema";
 import { getDatabase } from "@/lib/db";
 import { isAdminAuthenticated } from "@/lib/auth";
 
+function isAllowedImageUrl(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && ["images.unsplash.com", "images.pexels.com"].includes(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
 const entrySchema = z.object({
   type: z.enum(["pages", "services", "materials", "testimonials", "faqs", "projects", "site_settings"]),
   slug: z.string().trim().min(1).max(180).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   title: z.string().trim().min(1).max(240),
   summary: z.string().max(5000).nullable(),
   body: z.string().max(30000).nullable(),
-  imageUrl: z.string().url().or(z.literal("")).nullable(),
+  imageUrl: z.string().url().refine(isAllowedImageUrl, "Use an HTTPS image from images.unsplash.com or images.pexels.com.").or(z.literal("")).nullable(),
   dataJson: z.string().max(15000),
   published: z.boolean(),
   sortOrder: z.number().int().min(0).max(9999)
@@ -33,6 +42,12 @@ export async function saveCmsEntry(input: unknown) {
     data = value as Record<string, unknown>;
   } catch {
     throw new Error("Extra fields must contain valid JSON.");
+  }
+
+  for (const [key, field] of Object.entries(data)) {
+    if (key.toLowerCase().endsWith("imageurl") && typeof field === "string" && field.trim() && !isAllowedImageUrl(field)) {
+      throw new Error("Image URLs must use images.unsplash.com or images.pexels.com. Add another approved host to next.config.ts first.");
+    }
   }
 
   const values = {

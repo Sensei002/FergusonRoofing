@@ -476,3 +476,7 @@ main { overflow: clip; }
 .mobile-contact-bar svg { width: 16px; height: 16px; flex: 0 0 auto; }
 .settings-fields h3 { margin: 22px 0 13px; color: var(--forest); font: 20px var(--serif); font-weight: 400; }
 .settings-fields hr { border: 0; border-top: 1px solid #e9e5db; margin: 24px 0; }
+
+.mobile-contact-bar svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.settings-fields h3 { margin: 22px 0 13px; color: var(--forest); font: 20px var(--serif); font-weight: 400; }
+.settings-fields hr { border: 0; border-top: 1px solid #e9e5db; margin: 24px 0; }
