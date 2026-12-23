@@ -149,15 +149,14 @@ export function MotionEffects() {
         const tween = gsap.to(track, {
           x: () => -distance(),
           ease: "none",
+          // Keep the React-owned section in its original DOM position.
+          // A ScrollTrigger pin inserts a .pin-spacer wrapper and breaks
+          // App Router unmounts during client navigation.
           scrollTrigger: {
             trigger: section,
-            start: "top top",
-            end: () => "+=" + distance(),
-            pin: section,
-            pinSpacing: true,
-            pinReparent: true,
+            start: "top 72%",
+            end: "bottom 28%",
             scrub: 1,
-            anticipatePin: 1,
             invalidateOnRefresh: true
           }
         });
