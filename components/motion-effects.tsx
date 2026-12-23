@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, MorphSVGPlugin } from "gsap/all";
 
 export function MotionEffects() {
   const root = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger, MorphSVGPlugin);
-    const scope = root.current;
-    if (!scope) return;
+    if (!root.current) return;
 
     const context = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
@@ -30,20 +31,21 @@ export function MotionEffects() {
           scrollTrigger: { trigger: element, start: "top bottom", end: "bottom top", scrub: 1 }
         });
       });
-      const morph = scope.querySelector<SVGPathElement>("[data-roof-morph]");
+      const morph = document.querySelector<SVGPathElement>("[data-roof-morph]");
       if (morph) {
         gsap.to(morph, {
           duration: 3.8, repeat: -1, yoyo: true, ease: "sine.inOut",
           morphSVG: { shape: "#roof-morph-target", type: "rotational" }
         });
       }
-      const line = scope.querySelector<SVGPathElement>("[data-draw-line]");
+      const line = document.querySelector<SVGPathElement>("[data-draw-line]");
       if (line) {
         const length = line.getTotalLength();
         gsap.set(line, { strokeDasharray: length, strokeDashoffset: length });
         gsap.to(line, { strokeDashoffset: 0, duration: 1.8, ease: "power2.out", scrollTrigger: { trigger: line, start: "top 90%", once: true } });
       }
-    }, scope);
+    }, document.body);
+    ScrollTrigger.refresh();
 
     const motionHandler = (event: Event) => {
       const custom = event as CustomEvent<{ paused: boolean }>;
@@ -55,7 +57,7 @@ export function MotionEffects() {
       window.removeEventListener("fr-motion-toggle", motionHandler);
       context.revert();
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <div ref={root} className="motion-layer" aria-hidden="true">
