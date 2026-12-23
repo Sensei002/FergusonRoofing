@@ -56,7 +56,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
         <div className="hero-shade" />
         <div className="hero-content wrap">
           <p className="eyebrow hero-eyebrow"><span className="eyebrow-line" />{eyebrow}</p>
-          <h1>{title}</h1>
+          <h1 data-text-reveal>{title}</h1>
           <p className="hero-description">{description}</p>
           <div className="hero-actions">
             <Link href="/contact#estimate" className="button button-copper">Request a free estimate <span>↗</span></Link>
@@ -88,7 +88,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
           </div>
           <div className="intro-copy">
             <p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />{introEyebrow}</p>
-            <h2 data-reveal>{introFirst}<br /><em>{introSecond}</em></h2>
+            <h2 data-text-reveal>{introFirst}<br /><em>{introSecond}</em></h2>
             <p data-reveal>{introBody}</p>
             <Link href="/about" className="text-link" data-reveal>Meet Ferguson Roofing <span>→</span></Link>
             <div className="intro-number"><span>01</span><span>OUR STORY</span></div>
@@ -96,13 +96,13 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
         </div>
       </section>
 
-      <section className="services-section section-pad">
+      <section className="services-section section-pad" data-horizontal-section>
         <div className="wrap">
           <div className="section-heading split-heading">
-            <div><p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />WHAT WE DO</p><h2 data-reveal>Roofing for the<br /><em>long view.</em></h2></div>
+            <div><p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />WHAT WE DO</p><h2 data-text-reveal>Roofing for the<br /><em>long view.</em></h2></div>
             <div className="section-aside" data-reveal><p>Every property has its own character. We bring experience and a considered approach to the roofing work that protects it.</p><span>01 — 04 / SERVICES</span></div>
           </div>
-          <div className="service-grid">
+          <div className="service-grid" data-horizontal-track role="region" aria-label="Roofing services" tabIndex={0}>
             {services.map((service, index) => (
               <Link href={"/services/" + service.slug} className="service-card" key={service.slug} data-reveal>
                 <div className="service-image">
@@ -122,7 +122,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
         </div>
         <div className="craft-panel">
           <p className="eyebrow eyebrow-light" data-reveal><span className="eyebrow-line" />{craftsmanshipEyebrow}</p>
-          <h2 data-reveal>{craftParts[0]}<br /><em>{craftParts[1] ?? ""}</em><br />{craftParts[2] ?? ""}</h2>
+          <h2 data-text-reveal>{craftParts[0]}<br /><em>{craftParts[1] ?? ""}</em><br />{craftParts[2] ?? ""}</h2>
           <p data-reveal>{craftsmanshipBody}</p>
           <Link href="/about" className="text-link light-link" data-reveal>More about our craftsmanship <span>→</span></Link>
           <div className="craft-mark" aria-hidden="true">
@@ -134,12 +134,12 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
       <section className="materials-section section-pad">
         <div className="wrap">
           <div className="section-heading split-heading">
-            <div><p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />MATERIALS & SYSTEMS</p><h2 data-reveal>Made to suit<br /><em>the architecture.</em></h2></div>
+            <div><p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />MATERIALS & SYSTEMS</p><h2 data-text-reveal>Made to suit<br /><em>the architecture.</em></h2></div>
             <div className="section-aside" data-reveal><p>Explore roofing systems with their own texture, character, and considerations. The right choice starts with your building and your goals.</p><span>02 — ROOFING SYSTEMS</span></div>
           </div>
           <div className="material-grid">
             {materials.map((material, index) => (
-              <Link href={"/materials/" + material.slug} className={"material-card material-card-" + (index + 1)} key={material.slug} data-reveal>
+              <Link href={"/materials/" + material.slug} className={"material-card material-card-" + (index + 1)} key={material.slug} data-horizontal-reveal>
                 <div className="material-image">{material.imageUrl && <Image src={material.imageUrl} alt={material.title} fill sizes="(max-width: 800px) 100vw, 33vw" />}<span className="material-number">0{index + 1}</span></div>
                 <div className="material-copy"><span>{String(material.data.label ?? "ROOFING SYSTEM")}</span><h3>{material.title}</h3><p>{material.summary}</p><b>Explore material <i>↗</i></b></div>
               </Link>
@@ -148,7 +148,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
         </div>
       </section>
 
-      {projects.length > 0 && <section className="projects-section section-pad"><div className="wrap"><div className="section-heading split-heading"><div><p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />SELECTED WORK</p><h2 data-reveal>Roofing, made<br /><em>to belong.</em></h2></div><div className="section-aside" data-reveal><p>A selection of projects shared by the Ferguson Roofing team. Project descriptions and photography should be approved before publication.</p><span>PROJECT GALLERY</span></div></div><div className="project-grid">{projects.map((project) => <article className="project-card" key={project.slug} data-reveal><div className="project-image">{project.imageUrl && <Image src={project.imageUrl} alt={project.title} fill sizes="(max-width: 800px) 100vw, 50vw" />}</div><div><span>{String(project.data.category ?? "ROOFING PROJECT")}</span><h3>{project.title}</h3><p>{project.summary}</p></div></article>)}</div></div></section>}
+      {projects.length > 0 && <section className="projects-section section-pad"><div className="wrap"><div className="section-heading split-heading"><div><p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />SELECTED WORK</p><h2 data-text-reveal>Roofing, made<br /><em>to belong.</em></h2></div><div className="section-aside" data-reveal><p>A selection of projects shared by the Ferguson Roofing team. Project descriptions and photography should be approved before publication.</p><span>PROJECT GALLERY</span></div></div><div className="project-grid">{projects.map((project) => <article className="project-card" key={project.slug} data-horizontal-reveal><div className="project-image">{project.imageUrl && <Image src={project.imageUrl} alt={project.title} fill sizes="(max-width: 800px) 100vw, 50vw" />}</div><div><span>{String(project.data.category ?? "ROOFING PROJECT")}</span><h3>{project.title}</h3><p>{project.summary}</p></div></article>)}</div></div></section>}
 
       <section className="heritage-band">
         <div className="wrap heritage-inner">
@@ -161,12 +161,12 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
       <section className="testimonials-section section-pad">
         <div className="wrap">
           <div className="section-heading split-heading">
-            <div><p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />A WORD FROM OUR CUSTOMERS</p><h2 data-reveal>Good work<br /><em>gets remembered.</em></h2></div>
+            <div><p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />A WORD FROM OUR CUSTOMERS</p><h2 data-text-reveal>Good work<br /><em>gets remembered.</em></h2></div>
             <div className="section-aside" data-reveal><p>Customer feedback on the original Ferguson Roofing website speaks to thoughtful installation, considerate crews, and care for the property.</p><span>03 — TESTIMONIALS</span></div>
           </div>
           <div className="testimonial-grid">
             {testimonials.map((item) => (
-              <article className="testimonial-card" key={item.slug} data-reveal>
+              <article className="testimonial-card" key={item.slug} data-horizontal-reveal>
                 <span className="quote-mark">“</span><blockquote>{item.body}</blockquote>
                 <div className="testimonial-person"><span className="person-initial">{String(item.data.attribution ?? item.title).slice(0, 1)}</span><div><strong>{String(item.data.attribution ?? item.title)}</strong><small>{String(item.data.location ?? item.summary ?? "New Hampshire")}</small></div></div>
               </article>
@@ -178,7 +178,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
 
       <section className="faq-section section-pad">
         <div className="wrap faq-layout">
-          <div className="faq-intro"><p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />GOOD TO KNOW</p><h2 data-reveal>Questions are<br /><em>a good place</em><br />to start.</h2><p data-reveal>Have something specific in mind? We would be glad to hear about your property and project.</p><Link href="/contact" className="text-link" data-reveal>Ask us a question <span>→</span></Link></div>
+          <div className="faq-intro"><p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />GOOD TO KNOW</p><h2 data-text-reveal>Questions are<br /><em>a good place</em><br />to start.</h2><p data-reveal>Have something specific in mind? We would be glad to hear about your property and project.</p><Link href="/contact" className="text-link" data-reveal>Ask us a question <span>→</span></Link></div>
           <div className="faq-list">{faqs.slice(0, 5).map((faq, index) => <details key={faq.slug} className="faq-item" data-reveal><summary><span>0{index + 1}</span><strong>{faq.title}</strong><i>+</i></summary><p>{faq.body}</p></details>)}</div>
         </div>
       </section>
@@ -186,7 +186,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
       <section className="final-cta">
         <div className="cta-image"><Image src={ctaImageUrl} alt="Beautiful New England residential roof and architecture" fill sizes="100vw" /></div>
         <div className="cta-overlay" />
-        <div className="wrap cta-content"><p className="eyebrow eyebrow-light" data-reveal><span className="eyebrow-line" />{ctaEyebrow}</p><h2 data-reveal>{ctaParts[0]}<br /><em>{ctaParts[1] ?? ""}</em></h2><p data-reveal>{ctaBody}</p><div className="hero-actions" data-reveal><Link href="/contact#estimate" className="button button-copper">Request a free estimate <span>↗</span></Link><a href={"tel:" + phone.replace(/[^+0-9]/g, "")} className="text-link light-link">Call {phone} <span>→</span></a></div><span className="cta-area">{serviceArea}</span><a className="cta-email" href={"mailto:" + email}>{email}</a></div>
+        <div className="wrap cta-content"><p className="eyebrow eyebrow-light" data-reveal><span className="eyebrow-line" />{ctaEyebrow}</p><h2 data-text-reveal>{ctaParts[0]}<br /><em>{ctaParts[1] ?? ""}</em></h2><p data-reveal>{ctaBody}</p><div className="hero-actions" data-reveal><Link href="/contact#estimate" className="button button-copper">Request a free estimate <span>↗</span></Link><a href={"tel:" + phone.replace(/[^+0-9]/g, "")} className="text-link light-link">Call {phone} <span>→</span></a></div><span className="cta-area">{serviceArea}</span><a className="cta-email" href={"mailto:" + email}>{email}</a></div>
       </section>
     </>
   );
