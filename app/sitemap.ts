@@ -3,8 +3,10 @@ import { getEntries } from "@/lib/content";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL || "https://fergusonroof.com";
-  const [services, materials] = await Promise.all([getEntries("services"), getEntries("materials")]);
-  const staticRoutes = ["", "/about", "/contact"].map((route) => ({
+  const [services, materials, pages] = await Promise.all([
+    getEntries("services"), getEntries("materials"), getEntries("pages")
+  ]);
+  const routes = ["", "/about", "/contact", "/projects", "/testimonials", "/faq"].map((route) => ({
     url: base + route,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
@@ -12,7 +14,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
   const dynamicRoutes = [
     ...services.map((item) => ({ url: base + "/services/" + item.slug, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.65 })),
-    ...materials.map((item) => ({ url: base + "/materials/" + item.slug, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.55 }))
+    ...materials.map((item) => ({ url: base + "/materials/" + item.slug, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.55 })),
+    ...pages.filter((item) => item.slug !== "about").map((item) => ({ url: base + "/pages/" + item.slug, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 }))
   ];
-  return [...staticRoutes, ...dynamicRoutes];
+  return [...routes, ...dynamicRoutes];
 }
