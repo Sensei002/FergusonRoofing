@@ -18,7 +18,8 @@ export const defaultEntries: CmsEntry[] = [
       heroTitle: "Roofing built on craftsmanship. Trusted through generations.",
       heroDescription: "From residential roofing to complex commercial projects, Ferguson Roofing brings decades of experience and thoughtful workmanship to New Hampshire properties.",
       serviceArea: "Cheshire County and surrounding New Hampshire communities",
-      since: "1969"
+      since: "1969",
+      additionalPhone: "(603) 209-5699"
     },
     published: true, sortOrder: 0
   },
