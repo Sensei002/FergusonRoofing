@@ -671,7 +671,7 @@ main { overflow: clip; }
 /* Desktop: the services become a pinned horizontal story rail. */
 @media (min-width: 861px) {
   .services-section[data-horizontal-section] {
-    overflow: visible;
+    overflow: clip;
   }
   .service-grid[data-horizontal-track] {
     display: flex;
@@ -750,17 +750,46 @@ main { overflow: clip; }
   .mobile-nav-links a { min-height: 50px; }
 }
 
-/* GSAP masks, SVG accents and scroll-triggered lateral reveals. */
-[data-text-reveal] { perspective: 900px; }
-[data-text-reveal] .gsap-word { display: inline-block; white-space: pre; }
-[data-text-reveal] .gsap-word-mask { overflow: hidden; vertical-align: bottom; }
+/* React-owned word masks keep GSAP text reveals safe during App Router transitions. */
+[data-word-reveal] { perspective: 900px; }
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: .12em;
+  margin-bottom: -.12em;
+}
+.word-reveal {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
 [data-horizontal-reveal] { transform-style: preserve-3d; will-change: transform, opacity; }
 [data-horizontal-track] { transform-style: preserve-3d; }
 [data-heritage-line] { transform-origin: left center; }
 
+/* The underline always uses a left-to-right transform, including on reduced-motion devices. */
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  width: 100%;
+  height: 1px;
+  background: var(--copper-light);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .42s cubic-bezier(.65, 0, .35, 1);
+}
+.desktop-nav a:hover::after,
+.desktop-nav a:focus-visible::after,
+.desktop-nav a.active::after {
+  transform: scaleX(1);
+}
 @media (prefers-reduced-motion: reduce) {
-  /* Keep the site's authored motion; make native transitions instant rather than removing GSAP timelines. */
-  .desktop-nav a::after,
+  /* Preserve deliberate, branded navigation and page motion. */
+  .desktop-nav a::after { transition-duration: .42s !important; }
   .mobile-nav-links a,
   .menu-toggle,
   .button,
