@@ -120,7 +120,7 @@ export function SiteHeader({ phone = "(603) 399-4470" }: { phone?: string }) {
       if (actions) {
         timeline.fromTo(actions, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, "-=0.28");
       }
-      return () => timeline.kill();
+      return () => { timeline.kill(); };
     }
 
     if (!hasOpenedRef.current) {
@@ -147,7 +147,7 @@ export function SiteHeader({ phone = "(603) 399-4470" }: { phone?: string }) {
       duration: 0.42,
       ease: "power3.inOut"
     }, "-=0.04");
-    return () => closeTimeline.kill();
+    return () => { closeTimeline.kill(); };
   }, [open]);
 
   const tel = "tel:" + phone.replace(/[^+0-9]/g, "");
