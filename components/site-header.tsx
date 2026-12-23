@@ -64,7 +64,7 @@ export function SiteHeader({ phone = "(603) 399-4470" }: { phone?: string }) {
         </button>
       </div>
 
-      <div className={"mobile-nav" + (open ? " is-open" : "")} aria-hidden={!open}>
+      <div className={"mobile-nav" + (open ? " is-open" : "")} aria-hidden={!open} inert={!open}>
         <div className="mobile-nav-inner">
           <p className="eyebrow">FERGUSON ROOFING · NEW HAMPSHIRE</p>
           {links.map((item, index) => (
