@@ -183,7 +183,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
       <section className="final-cta">
         <div className="cta-image"><Image src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=85" alt="Beautiful New England residential roof and architecture" fill sizes="100vw" /></div>
         <div className="cta-overlay" />
-        <div className="wrap cta-content"><p className="eyebrow eyebrow-light" data-reveal><span className="eyebrow-line" />{ctaEyebrow}</p><h2 data-reveal>{ctaParts[0]}<br /><em>{ctaParts[1] ?? ""}</em></h2><p data-reveal>{ctaBody}</p><div className="hero-actions" data-reveal><Link href="/contact#estimate" className="button button-copper">Request a free estimate <span>↗</span></Link><a href="tel:+16033994470" className="text-link light-link">Call {phone} <span>→</span></a></div><span className="cta-area">{serviceArea}</span><a className="cta-email" href={"mailto:" + email}>{email}</a></div>
+        <div className="wrap cta-content"><p className="eyebrow eyebrow-light" data-reveal><span className="eyebrow-line" />{ctaEyebrow}</p><h2 data-reveal>{ctaParts[0]}<br /><em>{ctaParts[1] ?? ""}</em></h2><p data-reveal>{ctaBody}</p><div className="hero-actions" data-reveal><Link href="/contact#estimate" className="button button-copper">Request a free estimate <span>↗</span></Link><a href={"tel:" + phone.replace(/[^+0-9]/g, "")} className="text-link light-link">Call {phone} <span>→</span></a></div><span className="cta-area">{serviceArea}</span><a className="cta-email" href={"mailto:" + email}>{email}</a></div>
       </section>
     </>
   );
