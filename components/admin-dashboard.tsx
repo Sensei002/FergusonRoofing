@@ -85,7 +85,7 @@ export function AdminDashboard({ initialEntries, initialLeads, databaseConfigure
         published: draft.published, sortOrder: Number(draft.sortOrder)
       });
       const saved: CmsEntry = {
-        id: draft.hasOverride ? (entries.find((item) => item.type === draft.type && item.slug === draft.slug)?.id ?? null) : null,
+        id: draft.hasOverride ? (entries.find((item) => item.type === draft.type && item.slug === draft.slug)?.id ?? "saved") : "saved",
         type: draft.type, slug: draft.slug, title: draft.title, summary: draft.summary || null,
         body: draft.body || null, imageUrl: draft.imageUrl || null,
         data: JSON.parse(draft.dataJson || "{}") as Record<string, unknown>,
