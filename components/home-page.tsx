@@ -20,6 +20,16 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
   const eyebrow = String(config.eyebrow ?? "FAMILY-OWNED ROOFING CRAFTSMANSHIP SINCE 1969");
   const title = String(config.heroTitle ?? "Roofing built on craftsmanship. Trusted through generations.");
   const description = String(config.heroDescription ?? "Thoughtful roofing solutions for New Hampshire homes and businesses, shaped by decades of experience.");
+  const heroImageUrl = String(config.heroImageUrl ?? fallbackHero);
+  const introEyebrow = String(config.introEyebrow ?? "A ROOFING TRADITION");
+  const [introFirst, introSecond] = String(config.introTitle ?? "More than a roof.|A commitment to doing it right.").split("|");
+  const introBody = String(config.introBody ?? "Ferguson Roofing began in 1969 with Ted Ferguson and a belief that good work should speak for itself.");
+  const craftsmanshipEyebrow = String(config.craftsmanshipEyebrow ?? "THE FERGUSON APPROACH");
+  const craftParts = String(config.craftsmanshipTitle ?? "Some things are|worth doing|the old-school way.").split("|");
+  const craftsmanshipBody = String(config.craftsmanshipBody ?? "Tools and products change. Careful workmanship never goes out of style.");
+  const ctaEyebrow = String(config.ctaEyebrow ?? "LET’S TALK ABOUT YOUR ROOF");
+  const ctaParts = String(config.ctaTitle ?? "Start with a|conversation.").split("|");
+  const ctaBody = String(config.ctaBody ?? "Tell us a little about your project. We’ll help you take the next step.");
   const serviceArea = String(config.serviceArea ?? "Cheshire County and surrounding communities");
   const structuredData = {
     "@context": "https://schema.org",
@@ -38,7 +48,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <section className="hero">
         <div className="hero-image" data-parallax>
-          <Image src={fallbackHero} alt="Classic New England home with a carefully detailed roof" fill priority sizes="100vw" />
+          <Image src={heroImageUrl} alt="Classic New England home with a carefully detailed roof" fill priority sizes="100vw" />
         </div>
         <div className="hero-shade" />
         <div className="hero-content wrap">
@@ -74,9 +84,9 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
             <div className="image-stamp"><span>FAMILY OWNED</span><strong>Since<br />1969</strong></div>
           </div>
           <div className="intro-copy">
-            <p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />A ROOFING TRADITION</p>
-            <h2 data-reveal>More than a roof.<br /><em>A commitment</em><br />to doing it right.</h2>
-            <p data-reveal>Ferguson Roofing began in 1969 with Ted Ferguson and a belief that good work should speak for itself. That family-owned heritage still shapes the way the company approaches every roof: with care, experience, and attention to the details that matter.</p>
+            <p className="eyebrow" data-reveal><span className="eyebrow-line dark-line" />{introEyebrow}</p>
+            <h2 data-reveal>{introFirst}<br /><em>{introSecond}</em></h2>
+            <p data-reveal>{introBody}</p>
             <Link href="/about" className="text-link" data-reveal>Meet Ferguson Roofing <span>→</span></Link>
             <div className="intro-number"><span>01</span><span>OUR STORY</span></div>
           </div>
@@ -108,9 +118,9 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
           <Image src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1800&q=85" alt="Detailed roofing craftsmanship" fill sizes="(max-width: 800px) 100vw, 55vw" />
         </div>
         <div className="craft-panel">
-          <p className="eyebrow eyebrow-light" data-reveal><span className="eyebrow-line" />THE FERGUSON APPROACH</p>
-          <h2 data-reveal>Some things are<br /><em>worth doing</em><br />the old-school way.</h2>
-          <p data-reveal>Tools and products change. Careful workmanship never goes out of style. Ferguson Roofing’s published approach to asphalt shingles is to hand-nail each nail rather than use nail guns — a small detail that says a lot about the value placed on the finish.</p>
+          <p className="eyebrow eyebrow-light" data-reveal><span className="eyebrow-line" />{craftsmanshipEyebrow}</p>
+          <h2 data-reveal>{craftParts[0]}<br /><em>{craftParts[1] ?? ""}</em><br />{craftParts[2] ?? ""}</h2>
+          <p data-reveal>{craftsmanshipBody}</p>
           <Link href="/about" className="text-link light-link" data-reveal>More about our craftsmanship <span>→</span></Link>
           <div className="craft-mark" aria-hidden="true">
             <svg viewBox="0 0 120 92"><path d="M5 48 60 6l55 42M18 46v40h84V46M47 86V58h26v28" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M5 48 60 6l55 42" fill="none" stroke="currentColor" strokeWidth="3" /></svg>
@@ -173,7 +183,7 @@ export function HomePage({ services, materials, testimonials, faqs, projects, se
       <section className="final-cta">
         <div className="cta-image"><Image src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=85" alt="Beautiful New England residential roof and architecture" fill sizes="100vw" /></div>
         <div className="cta-overlay" />
-        <div className="wrap cta-content"><p className="eyebrow eyebrow-light" data-reveal><span className="eyebrow-line" />LET’S TALK ABOUT YOUR ROOF</p><h2 data-reveal>Start with a<br /><em>conversation.</em></h2><p data-reveal>Tell us a little about your project. We’ll help you take the next step.</p><div className="hero-actions" data-reveal><Link href="/contact#estimate" className="button button-copper">Request a free estimate <span>↗</span></Link><a href="tel:+16033994470" className="text-link light-link">Call {phone} <span>→</span></a></div><span className="cta-area">{serviceArea}</span><a className="cta-email" href={"mailto:" + email}>{email}</a></div>
+        <div className="wrap cta-content"><p className="eyebrow eyebrow-light" data-reveal><span className="eyebrow-line" />{ctaEyebrow}</p><h2 data-reveal>{ctaParts[0]}<br /><em>{ctaParts[1] ?? ""}</em></h2><p data-reveal>{ctaBody}</p><div className="hero-actions" data-reveal><Link href="/contact#estimate" className="button button-copper">Request a free estimate <span>↗</span></Link><a href="tel:+16033994470" className="text-link light-link">Call {phone} <span>→</span></a></div><span className="cta-area">{serviceArea}</span><a className="cta-email" href={"mailto:" + email}>{email}</a></div>
       </section>
     </>
   );
