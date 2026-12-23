@@ -2,11 +2,12 @@ import { HomePage } from "@/components/home-page";
 import { getEntries } from "@/lib/content";
 
 export default async function Page() {
-  const [services, materials, testimonials, faqs, settings] = await Promise.all([
+  const [services, materials, testimonials, faqs, projects, settings] = await Promise.all([
     getEntries("services"),
     getEntries("materials"),
     getEntries("testimonials"),
     getEntries("faqs"),
+    getEntries("projects"),
     getEntries("site_settings")
   ]);
   return (
@@ -15,6 +16,7 @@ export default async function Page() {
       materials={materials}
       testimonials={testimonials}
       faqs={faqs}
+      projects={projects}
       settings={settings[0]}
     />
   );
